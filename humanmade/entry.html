@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エントリーフォーム｜HUMAN MADE 1day選考会｜スタッフブリッジ</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f6f6;--card:#fff;--ink:#000;--sub:#555;--line:#dcdcdc;--red:#e71f19}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.85 "Inter","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:14px 16px 64px}
+.lb{font:800 15px/1.4 "Inter",sans-serif}
+
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px}
+.hd .logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.hd .logo img{width:36px}
+.hd .back{background:#fff;border-radius:999px;padding:14px 18px;font:800 12px/1 "Inter","Noto Sans JP",sans-serif;color:var(--ink);text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+
+/* title */
+.ttl{padding:40px 8px 28px}
+.ttl h1{font:800 clamp(34px,10vw,48px)/1.15 "Inter","Noto Sans JP",sans-serif;margin:14px 0 14px}
+.ttl h1 b{color:var(--red)}
+.ttl p{margin:0;font-size:14px;color:var(--sub)}
+.ttl .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ttl .dl span{background:#fff;border-radius:999px;padding:7px 14px;font:800 12px/1 "Inter","Noto Sans JP",sans-serif}
+
+/* card */
+.card{background:var(--card);border-radius:22px;padding:28px 22px 30px}
+.sec{padding:22px 0;border-top:2px dotted #9a9a9a}
+.sec:first-of-type{border-top:0;padding-top:0}
+.sec > .lb{display:block;margin-bottom:6px}
+.sec > .sd{font-size:13px;color:var(--sub);margin:0 0 14px}
+.q{margin-top:20px}
+.q:first-of-type{margin-top:10px}
+.q > label,.q > .label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:10px}
+.req{font:800 10px/1 "Inter","Noto Sans JP",sans-serif;color:#fff;background:var(--ink);border-radius:999px;padding:4px 8px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:14px;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus{border-color:var(--ink);background:#fff}
+textarea{min-height:130px;resize:vertical}
+.hint{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.7;white-space:pre-line}
+
+/* choice chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--bg);border:2px solid transparent;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:#c4c4c4;transition:background .15s}
+.chips input:checked + span{background:#000;color:#fff}
+.chips input:checked + span::before{background:#fff}
+.chips input:focus-visible + span{border-color:var(--red)}
+.chips.col{flex-direction:column}
+.chips.col label{display:block}
+.chips.col span{width:100%}
+.other{margin-top:10px;display:none}
+.agree{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:16px;font-size:14px;font-weight:700;cursor:pointer}
+.agree input{width:20px;height:20px;margin:2px 0 0;accent-color:#000;flex:none}
+
+.cond{display:none}
+.cond.on{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.err{display:none;margin:18px 0 0;padding:12px 16px;border-radius:14px;background:#fdecea;color:#b3261e;font-size:13px;font-weight:700}
+.err.on{display:block}
+.submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;margin-top:22px;border:0;border-radius:999px;background:#000;color:#fff;font:800 15px/1 "Inter","Noto Sans JP",sans-serif;cursor:pointer}
+.submit::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.submit:disabled{opacity:.5;cursor:default}
+.note{font-size:12px;color:var(--sub);margin:16px 0 0;line-height:1.8}
+
+/* done / closed */
+.msg{display:none;text-align:center;padding:12px 4px}
+.msg img{width:84px;margin:0 auto 18px;display:block}
+.msg .big{font:800 24px/1.5 "Inter","Noto Sans JP",sans-serif;margin:10px 0 10px}
+.msg p{margin:0;font-size:14px;color:var(--sub)}
+.msg p.big{color:var(--ink)}
+.msg p.lb{color:var(--ink)}
+.msg .pill{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;margin-top:24px;border-radius:999px;background:#000;color:#fff;text-decoration:none;font:800 14px/1 "Inter","Noto Sans JP",sans-serif}
+.msg .pill::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.is-sent #my_form,.is-closed #my_form{display:none}
+.is-sent #sent_msg,.is-closed:not(.is-sent) #closed_msg{display:block}
+footer{text-align:center;font-size:11px;color:var(--sub);margin-top:28px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+// 東京は 2027/1/29 23:59、関西は 2027/2/25 23:59（日本時間）まで。?preview=closed で受付終了の表示を確認できる
+(function(){var now=Date.now(),kansai=new Date('2027-02-26T00:00:00+09:00').getTime();if(now>=kansai||/[?&]preview=closed\b/.test(location.search))document.documentElement.classList.add('is-closed')})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hd">
+  <span class="logo"><img src="img/logo.svg" alt="HUMAN MADE"></span>
+  <a class="back" href="./">← 選考会の詳細へ</a>
+</header>
+
+<div class="ttl">
+  <p class="lb">(ENTRY FORM)</p>
+  <h1>HUMAN MADE<br><b>1day</b>選考会<br>エントリー</h1>
+  <p>開催エリアへの配属を希望する方のみエントリーいただけます。入力は3分ほどで終わります。</p>
+  <div class="dl"><span id="dl_tokyo">TOKYO 2.5 ／ 締切 1.29</span><span>KANSAI 3.4–5 ／ 締切 2.25</span></div>
+</div>
+
+<div class="card">
+<form id="my_form" action="https://docs.google.com/forms/d/e/1FAIpQLSfbzdMZwmqgR8P6dTU5Zfow7uSo-mSUkB35wf27IKxxNRmiyw/formResponse" method="POST" target="hidden_iframe" novalidate>
+<input type="hidden" name="pageHistory" id="page_history" value="0,2,4">
+
+<!-- はじめに -->
+<div class="sec">
+  <span class="lb">(01)</span>
+  <div class="q">
+    <div class="label">スタッフブリッジにご登録済みですか？<span class="req">必須</span></div>
+    <div class="chips">
+      <label><input type="radio" name="entry.1504145037" value="はい" required><span>はい（登録済み）</span></label>
+      <label><input type="radio" name="entry.1504145037" value="いいえ"><span>いいえ（はじめて）</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- はじめての方へ -->
+<div class="sec cond" id="sec_new">
+  <span class="lb">(02) はじめての方へ</span>
+  <p class="sd">現在の状況を教えてください。</p>
+  <div class="q">
+    <div class="label">現在のご状況<span class="req">必須</span></div>
+    <div class="chips">
+      <label><input type="radio" name="entry.789647149" value="在職中"><span>在職中</span></label>
+      <label><input type="radio" name="entry.789647149" value="離職中"><span>離職中</span></label>
+      <label><input type="radio" name="entry.789647149" value="__other_option__"><span>その他</span></label>
+    </div>
+    <input type="text" class="other" id="other_text" name="entry.789647149.other_option_response" placeholder="具体的にご記入ください">
+  </div>
+  <div class="q">
+    <div class="label">販売職のご経験年数<span class="req">必須</span></div>
+    <div class="chips">
+      <label><input type="radio" name="entry.2147008457" value="なし"><span>なし</span></label>
+      <label><input type="radio" name="entry.2147008457" value="1年未満"><span>1年未満</span></label>
+      <label><input type="radio" name="entry.2147008457" value="1〜3年"><span>1〜3年</span></label>
+      <label><input type="radio" name="entry.2147008457" value="3〜5年"><span>3〜5年</span></label>
+      <label><input type="radio" name="entry.2147008457" value="5年以上"><span>5年以上</span></label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="label">転職のご希望時期<span class="req">必須</span></div>
+    <div class="chips">
+      <label><input type="radio" name="entry.1148951657" value="すぐにでも"><span>すぐにでも</span></label>
+      <label><input type="radio" name="entry.1148951657" value="3ヶ月以内"><span>3ヶ月以内</span></label>
+      <label><input type="radio" name="entry.1148951657" value="半年以内"><span>半年以内</span></label>
+      <label><input type="radio" name="entry.1148951657" value="よい求人があれば"><span>よい求人があれば</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- 選考会について -->
+<div class="sec">
+  <span class="lb" data-num>(02) 選考会について</span>
+  <p class="sd">ストアスタッフ・ストアマネージャーとも、東京・関西で同じ求人です。</p>
+  <div class="q">
+    <div class="label">希望職種<span class="req">必須</span></div>
+    <div class="chips col">
+      <label><input type="radio" name="entry.476680565" value="ストアスタッフ（正社員）" required><span>ストアスタッフ（正社員）</span></label>
+      <label><input type="radio" name="entry.476680565" value="ストアマネージャー（店長候補）"><span>ストアマネージャー（店長候補）</span></label>
+      <label><input type="radio" name="entry.476680565" value="どちらも検討したい"><span>どちらも検討したい</span></label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="label">配属希望エリア<span class="req">必須</span></div>
+    <div class="chips col">
+      <label id="opt_tokyo"><input type="radio" name="entry.1660213790" value="東京エリア（2月5日開催）" required><span>東京エリア（2月5日開催）</span></label>
+      <label><input type="radio" name="entry.1660213790" value="関西エリア（3月4日・5日開催）"><span>関西エリア（3月4日・5日開催）</span></label>
+    </div>
+  </div>
+  <div class="q cond" id="sec_kansai">
+    <div class="label">関西開催の参加希望日<span class="req">必須</span></div>
+    <div class="chips">
+      <label><input type="radio" name="entry.1259278946" value="3月4日（木）"><span>3月4日（木）</span></label>
+      <label><input type="radio" name="entry.1259278946" value="3月5日（金）"><span>3月5日（金）</span></label>
+      <label><input type="radio" name="entry.1259278946" value="どちらでも可"><span>どちらでも可</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- ご連絡先と確認事項 -->
+<div class="sec">
+  <span class="lb" data-num>(03) ご連絡先と確認事項</span>
+  <div class="q">
+    <label for="f_name">お名前<span class="req">必須</span></label>
+    <input type="text" id="f_name" name="entry.1071361602" placeholder="山田 太郎" autocomplete="name" required>
+  </div>
+  <div class="q">
+    <label for="f_kana">ふりがな<span class="req">必須</span></label>
+    <input type="text" id="f_kana" name="entry.205782193" placeholder="やまだ たろう" required>
+  </div>
+  <div class="q">
+    <label for="f_tel">電話番号<span class="req">必須</span></label>
+    <input type="tel" id="f_tel" name="entry.2113424379" placeholder="090-1234-5678" autocomplete="tel" inputmode="numeric" required>
+  </div>
+  <div class="q">
+    <label for="f_mail">メールアドレス<span class="req">必須</span></label>
+    <input type="email" id="f_mail" name="entry.2083405972" placeholder="example@mail.com" autocomplete="email" required>
+  </div>
+  <div class="q">
+    <label for="f_wish">事前面談の希望日時（第1〜第3希望）<span class="req">必須</span></label>
+    <textarea id="f_wish" name="entry.310431391" placeholder="第1希望：1月7日（木）14:00〜16:00&#10;第2希望：1月8日（金）10:00〜12:00&#10;第3希望：1月12日（火）終日可" required></textarea>
+    <p class="hint">選考会の前に、全員に担当者との事前面談を行います。「〇時〜〇時」のように、時間帯でご記入いただいてかまいません。</p>
+  </div>
+  <div class="q">
+    <div class="label">事前面談の方法<span class="req">必須</span></div>
+    <div class="chips">
+      <label><input type="radio" name="entry.1823653673" value="オンライン" required><span>オンライン</span></label>
+      <label><input type="radio" name="entry.1823653673" value="来社（東京のみ）"><span>来社（東京のみ）</span></label>
+    </div>
+  </div>
+  <div class="q">
+    <label for="f_q">ご質問・ご要望</label>
+    <textarea id="f_q" name="entry.1088972554" style="min-height:96px"></textarea>
+  </div>
+  <div class="q">
+    <label class="agree"><input type="checkbox" name="entry.2084757050" value="個人情報の取り扱いに同意します" required><span>個人情報の取り扱いに同意します<span class="req" style="margin-left:8px">必須</span></span></label>
+  </div>
+</div>
+
+<p class="err" id="err" role="alert"></p>
+<button type="submit" class="submit" id="submit_btn">送信する</button>
+<p class="note">ご入力いただいた情報は、選考のため採用企業へ共有させていただきます。当日は11:00からの企業説明会よりご参加ください。</p>
+</form>
+
+<div class="msg" id="sent_msg">
+  <img src="img/bear.svg" alt="">
+  <p class="lb">(THANK YOU)</p>
+  <p class="big">エントリーを<br>受け付けました</p>
+  <p>ご応募ありがとうございます。<br>担当者より2営業日以内にご連絡し、<br>事前面談の日時をお知らせします。</p>
+  <a class="pill" href="./">選考会の詳細に戻る</a>
+</div>
+
+<div class="msg" id="closed_msg">
+  <img src="img/bear.svg" alt="">
+  <p class="lb">(CLOSED)</p>
+  <p class="big">エントリーの受付は<br>終了しました</p>
+  <p>たくさんのご応募、誠にありがとうございました。</p>
+  <a class="pill" href="./">選考会の詳細に戻る</a>
+</div>
+</div>
+
+<footer>運営：スタッフブリッジ（人材紹介）</footer>
+</div>
+
+<!-- 送信先（Googleフォーム）の画面に移動せず、このページ内で完了表示を出すための見えない枠 -->
+<iframe name="hidden_iframe" id="hidden_iframe" title="送信用" style="display:none"></iframe>
+
+<script>
+const form = document.getElementById('my_form');
+const $ = s => form.querySelector(s);
+const val = n => { const el = form.querySelector(`[name="${n}"]:checked`); return el ? el.value : ''; };
+
+// 東京の締切（1/29 23:59）を過ぎたら東京の選択肢を消す
+if (Date.now() >= new Date('2027-01-30T00:00:00+09:00').getTime()) {
+  document.getElementById('opt_tokyo').remove();
+  document.getElementById('dl_tokyo').textContent = 'TOKYO 受付終了';
+}
+
+// 回答に応じて表示を切り替え（Googleフォームの分岐と同じ）
+const secNew = document.getElementById('sec_new');
+const secKansai = document.getElementById('sec_kansai');
+const other = document.getElementById('other_text');
+function update() {
+  const isNew = val('entry.1504145037') === 'いいえ';
+  const isKansai = val('entry.1660213790').startsWith('関西');
+  secNew.classList.toggle('on', isNew);
+  secKansai.classList.toggle('on', isKansai);
+  other.style.display = isNew && val('entry.789647149') === '__other_option__' ? 'block' : 'none';
+  // 見出し番号を表示中のセクションに合わせる
+  let n = 2;
+  form.querySelectorAll('[data-num]').forEach(el => { el.textContent = el.textContent.replace(/^\(\d+\)/, `(0${isNew ? ++n : n++})`); });
+  // 通過したセクション（0:はじめに 1:はじめて 2:選考会 3:関西 4:連絡先）
+  document.getElementById('page_history').value = ['0', isNew && '1', '2', isKansai && '3', '4'].filter(Boolean).join(',');
+}
+form.addEventListener('change', update);
+form.addEventListener('input', e => { if (e.target.type === 'radio') update(); });
+update();
+
+// 電話番号の自動ハイフン
+document.getElementById('f_tel').addEventListener('input', e => {
+  const raw = e.target.value.replace(/\D/g, '').slice(0, 11);
+  let v = raw;
+  if (raw.length > 3 && raw.length <= 7) v = `${raw.slice(0, 3)}-${raw.slice(3)}`;
+  else if (raw.length > 7 && raw.length <= 10) v = `${raw.slice(0, 2)}-${raw.slice(2, 6)}-${raw.slice(6)}`;
+  else if (raw.length > 10) v = `${raw.slice(0, 3)}-${raw.slice(3, 7)}-${raw.slice(7)}`;
+  e.target.value = v;
+});
+
+// 入力チェック（表示中の必須項目だけ）
+function check() {
+  const isNew = val('entry.1504145037') === 'いいえ';
+  const isKansai = val('entry.1660213790').startsWith('関西');
+  const need = [['entry.1504145037', 'ご登録状況']];
+  if (isNew) need.push(['entry.789647149', '現在のご状況'], ['entry.2147008457', '販売職のご経験年数'], ['entry.1148951657', '転職のご希望時期']);
+  need.push(['entry.476680565', '希望職種'], ['entry.1660213790', '配属希望エリア']);
+  if (isKansai) need.push(['entry.1259278946', '関西開催の参加希望日']);
+  for (const [n, l] of need) if (!val(n)) return `「${l}」を選択してください。`;
+  if (isNew && val('entry.789647149') === '__other_option__' && !other.value.trim()) return '「現在のご状況」のその他の内容をご記入ください。';
+  const texts = [['f_name', 'お名前'], ['f_kana', 'ふりがな'], ['f_tel', '電話番号'], ['f_mail', 'メールアドレス'], ['f_wish', '事前面談の希望日時']];
+  for (const [id, l] of texts) if (!document.getElementById(id).value.trim()) return `「${l}」をご入力ください。`;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('f_mail').value.trim())) return 'メールアドレスの形式をご確認ください。';
+  if (!val('entry.1823653673')) return '「事前面談の方法」を選択してください。';
+  if (!$('[name="entry.2084757050"]').checked) return '個人情報の取り扱いへの同意にチェックしてください。';
+  return '';
+}
+
+// 送信 → 見えない枠の読み込み完了で完了表示に切り替え
+let submitted = false;
+const err = document.getElementById('err');
+form.addEventListener('submit', e => {
+  const m = check();
+  if (m) { e.preventDefault(); err.textContent = m; err.classList.add('on'); err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  err.classList.remove('on');
+  // 表示していないセクションの回答は送らない
+  [secNew, secKansai].forEach(s => { if (!s.classList.contains('on')) s.querySelectorAll('input').forEach(i => i.disabled = true); });
+  if (other.style.display === 'none') other.disabled = true;
+  submitted = true;
+  const btn = document.getElementById('submit_btn');
+  btn.disabled = true;
+  btn.textContent = '送信中…';
+});
+document.getElementById('hidden_iframe').addEventListener('load', () => {
+  if (!submitted) return;
+  document.documentElement.classList.add('is-sent');
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
