@@ -49,9 +49,7 @@ textarea{min-height:130px;resize:vertical}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .chips span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--bg);border:2px solid transparent;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
-.chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:#c4c4c4;transition:background .15s}
 .chips input:checked + span{background:#000;color:#fff}
-.chips input:checked + span::before{background:#fff}
 .chips input:focus-visible + span{border-color:var(--red)}
 .chips.col{flex-direction:column}
 .chips.col label{display:block}
@@ -67,7 +65,6 @@ textarea{min-height:130px;resize:vertical}
 .err{display:none;margin:18px 0 0;padding:12px 16px;border-radius:14px;background:#fdecea;color:#b3261e;font-size:13px;font-weight:700}
 .err.on{display:block}
 .submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;margin-top:22px;border:0;border-radius:999px;background:#000;color:#fff;font:800 15px/1 "Inter","Noto Sans JP",sans-serif;cursor:pointer}
-.submit::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .submit:disabled{opacity:.5;cursor:default}
 .note{font-size:12px;color:var(--sub);margin:16px 0 0;line-height:1.8}
 
@@ -79,7 +76,6 @@ textarea{min-height:130px;resize:vertical}
 .msg p.big{color:var(--ink)}
 .msg p.lb{color:var(--ink)}
 .msg .pill{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;margin-top:24px;border-radius:999px;background:#000;color:#fff;text-decoration:none;font:800 14px/1 "Inter","Noto Sans JP",sans-serif}
-.msg .pill::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .is-sent #my_form,.is-closed #my_form{display:none}
 .is-sent #sent_msg,.is-closed:not(.is-sent) #closed_msg{display:block}
 footer{text-align:center;font-size:11px;color:var(--sub);margin-top:28px}

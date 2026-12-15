@@ -12,7 +12,6 @@
 <style>
 :root{color-scheme:light;--bg:#f6f6f6;--card:#fff;--ink:#000;--sub:#555;--dark:#1e1e1e;--red:#e71f19}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.9 "Inter","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 img{display:block;width:100%;height:auto}
@@ -42,20 +41,6 @@ img{display:block;width:100%;height:auto}
 </head>
 <body>
 <div class="app">
-
-<style>
-.hd{position:sticky;top:0;z-index:20;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hd .logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.hd .logo img{width:36px}
-.hd .nav{flex:1;display:flex;justify-content:center}
-.hd .nav span{background:#fff;border-radius:999px;padding:14px 18px;font:800 12px/1 "Inter",sans-serif;letter-spacing:.04em;box-shadow:0 2px 12px rgba(0,0,0,.06);white-space:nowrap}
-.hd .pill{min-height:54px;padding:0 20px;font-size:13px}
-</style>
-<header class="hd">
-  <span class="logo"><img src="img/logo.svg" alt="HUMAN MADE"></span>
-  <span class="nav"><span>1DAY SELECTION</span></span>
-  <a class="pill js-entry" href="#flow">ENTRY</a>
-</header>
 
 <style>
 .hero{padding-top:40px}
@@ -318,8 +303,8 @@ if (!anyOpen) { ctaTitle.textContent = '受付は終了しました'; ctaText.te
 else if (!open.tokyo) { ctaTitle.textContent = '関西開催のみ受付中'; ctaText.textContent = '締切：関西 2月25日（木）'; }
 
 for (const a of document.querySelectorAll('.js-entry')) {
-  if (!anyOpen) { a.textContent = a.closest('.hd') ? 'CLOSED' : '受付終了'; a.classList.add('off'); a.removeAttribute('href'); continue; }
-  if (!FORM_URL) { if (!a.closest('.hd')) { a.textContent = 'エントリー受付準備中'; a.classList.add('off'); a.removeAttribute('href'); } continue; }
+  if (!anyOpen) { a.textContent = '受付終了'; a.classList.add('off'); a.removeAttribute('href'); continue; }
+  if (!FORM_URL) { a.textContent = 'エントリー受付準備中'; a.classList.add('off'); a.removeAttribute('href'); continue; }
   a.href = FORM_URL;
 }
 
