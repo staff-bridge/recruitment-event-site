@@ -42,34 +42,30 @@ img{display:block;width:100%;height:auto}
 <body>
 
 <style>
-/* 動物たち：画面が広いときは左右の余白に、常に見出しの横と区切りに登場 */
-.zoo{display:none}
-.zoo img,.pet{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
-.zoo img{position:absolute;width:clamp(80px,calc((100vw - var(--w))*.28),190px);height:auto}
-.zoo .l{left:calc((100vw - var(--w))/4);margin-left:calc(clamp(80px,calc((100vw - var(--w))*.28),190px)/-2)}
-.zoo .r{right:calc((100vw - var(--w))/4);margin-right:calc(clamp(80px,calc((100vw - var(--w))*.28),190px)/-2)}
-.zoo img:nth-child(3n+1),.pet.b{animation:sway 2.6s ease-in-out infinite}
-.zoo img:nth-child(3n+2),.pet.c{animation:hopper 2.4s ease-in-out infinite}
-.pet{width:64px;height:64px;object-fit:contain;flex:none}
-.strip{position:relative;height:110px;pointer-events:none;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden}
-.strip span{position:absolute;left:0;bottom:8px;will-change:transform}
-.strip img{width:clamp(96px,14vw,150px);height:auto}
-.strip .fly{animation:fly 13s linear infinite}
-.strip .fly img{animation:flap 1.1s ease-in-out infinite}
-.strip .walk{animation:walk 22s linear infinite}
-.strip .walk.k2{animation-delay:-11s}
-.strip .walk img{animation:step .7s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) rotate(4deg)}}
+/* 動物たち：1種類ずつ、余白にばらばらに置く（せまい画面は見出しの横や区切り、広い画面は左右の余白） */
+.sp{position:absolute;z-index:1;pointer-events:none;width:var(--s,78px);left:calc((100% - var(--s,78px))*var(--x));margin-top:var(--y,0px)}
+.sp img{display:block;width:100%;height:auto;transform-origin:50% 90%;animation:bob 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.sp.b img{animation-name:sway;animation-duration:2.6s}
+.sp.c img{animation-name:hopper;animation-duration:2.4s}
+.sky{position:relative;z-index:2;height:110px;pointer-events:none;width:100vw;margin-left:calc(50% - 50vw)}
+/* 羽を広げたコマも切れないよう、枠は絵より大きくとる */
+.sky div{position:absolute;inset:-60px 0;overflow:hidden}
+.sky span{position:absolute;left:0;top:56px;animation:fly 14s linear -3s infinite}
+.sky img{display:block;width:clamp(104px,13vw,140px);height:auto}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(4deg)}}
 @keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-@keyframes hopper{0%,55%,100%{transform:none}65%{transform:scale(1.06,.92)}78%{transform:translateY(-20px) scale(.97,1.04)}92%{transform:scale(1.05,.94)}}
+@keyframes hopper{0%,55%,100%{transform:none}65%{transform:scale(1.06,.92)}78%{transform:translateY(-16px) scale(.97,1.04)}92%{transform:scale(1.05,.94)}}
 @keyframes fly{from{transform:translateX(-170px)}to{transform:translateX(105vw)}}
-@keyframes flap{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
-@keyframes walk{from{transform:translateX(105vw)}to{transform:translateX(-170px)}}
-@keyframes step{0%,100%{transform:rotate(-2.5deg)}50%{transform:translateY(-5px) rotate(2.5deg)}}
-@media (min-width:1180px){.zoo{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}}
-@media (prefers-reduced-motion:reduce){.strip .fly,.strip .walk{left:12%}.strip .walk.k2{left:60%}}
+.sp.w{display:none}
+@media (min-width:760px) and (max-width:1179px){.sp.m{display:none}}
+@media (min-width:1180px){
+  .app .about,.app .about .panel{position:static}
+  .sp,.sp.w{--mg:calc((100vw - var(--w))/2);--sz:calc(clamp(78px,var(--mg)*.52,180px)*var(--k,1));display:block;width:var(--sz);top:var(--t);margin-top:0}
+  .sp.l{left:calc(var(--mg)*-1 + 8px + (var(--mg) - var(--sz) - 24px)*var(--g))}
+  .sp.r{left:calc(100% + 8px + (var(--mg) - var(--sz) - 24px)*var(--g))}
+}
+@media (prefers-reduced-motion:reduce){.sky span{left:8%}}
 </style>
-<div class="zoo" aria-hidden="true"><img class="l" src="img/duck.svg" alt="" style="top:3%"><img class="r" src="img/dog.webp" alt="" style="top:9%"><img class="l" src="img/tiger.svg" alt="" style="top:17%"><img class="r" src="img/bear.svg" alt="" style="top:25%"><img class="l" src="img/dog-face.webp" alt="" style="top:33%"><img class="r" src="img/duck.svg" alt="" style="top:41%"><img class="l" src="img/bear-walk.webp" alt="" style="top:50%"><img class="r" src="img/tiger.svg" alt="" style="top:58%"><img class="l" src="img/bear.svg" alt="" style="top:66%"><img class="r" src="img/dog-face.webp" alt="" style="top:74%"><img class="l" src="img/dog.webp" alt="" style="top:82%"><img class="r" src="img/duck.svg" alt="" style="top:90%"></div>
 <div class="app">
 
 <style>
@@ -85,7 +81,7 @@ img{display:block;width:100%;height:auto}
   <h1><img src="img/logo.svg" alt="HUMAN MADE"><span><b>1day</b>選考会</span></h1>
   <div class="ph"><img src="img/top.jpg" alt="HUMAN MADEの大きな赤いハートのオブジェと、ウェアが並ぶオフィスの風景"></div>
 </section>
-<div class="strip" aria-hidden="true"><span class="fly"><img src="img/duck-fly.webp" alt=""></span></div>
+<div class="sky" aria-hidden="true"><div><span><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/duck-fly.webp"><img src="img/duck-fly.png" alt=""></picture></span></div></div>
 
 <style>
 .list .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,28px);padding:26px 0}
@@ -98,7 +94,8 @@ img{display:block;width:100%;height:auto}
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
 </style>
 <section class="pad sec list" id="date">
-  <div class="sh rv"><p class="lb">（DATE）</p><img class="pet " src="img/duck.svg" alt="" aria-hidden="true"></div>
+<i class="sp  l" aria-hidden="true" style="--x:0.86;--y:-14px;--s:104px;--t:3.2%;--g:0.75;--k:1.1;--d:-0s"><img src="img/lion.webp" alt=""></i>
+  <div class="sh rv"><p class="lb">（DATE）</p></div>
   <hr class="dot">
   <div class="two">
   <div class="rv"><div class="thumb"><img src="img/facade.jpg" alt="HUMAN MADE 原宿の外観" loading="lazy" style="object-position:50% 50%"></div><div><p class="d">2027.02.05 FRI</p><p class="c">TOKYO <span class="st js-st" data-k="tokyo"></span></p><p class="t">東京エリア配属希望の方<br>エントリー締切<br>1月29日（金）</p></div></div>
@@ -116,11 +113,13 @@ img{display:block;width:100%;height:auto}
 .sched em{font-style:normal;color:var(--red);font-weight:700}
 </style>
 <section class="pad sec sched" style="padding-top:24px">
-  <div class="sh rv"><p class="lb">（SCHEDULE）</p><img class="pet b" src="img/tiger.svg" alt="" aria-hidden="true"></div>
+<i class="sp c r" aria-hidden="true" style="--x:0.62;--y:-34px;--s:66px;--t:20.5%;--g:0.25;--k:0.85;--d:-1.1s"><img src="img/chicken.webp" alt=""></i>
+  <div class="sh rv"><p class="lb">（SCHEDULE）</p></div>
   <hr class="dot">
   <div class="slots">
     <div class="row rv"><p class="tm">11:00 – 12:00</p><h3>企業説明会</h3><p class="t"><em>全員参加。</em>HUMAN MADEの事業、店舗の仕事、キャリアについての説明です。面接のみの参加はできません。</p></div>
-    <div class="row rv"><p class="tm">13:00 – 18:00</p><h3>個人面接（お一人様40分）</h3><p class="t">この時間内で、お一人ずつ面接を行います。面接の時間は、エントリー後に担当者からお知らせします。</p></div>
+    <i class="sp b r" aria-hidden="true" style="--x:0.93;--y:16px;--s:92px;--t:7%;--g:0.9;--k:1.2;--d:-0.6s"><img src="img/elephant.webp" alt=""></i>
+<div class="row rv"><p class="tm">13:00 – 18:00</p><h3>個人面接（お一人様40分）</h3><p class="t">この時間内で、お一人ずつ面接を行います。面接の時間は、エントリー後に担当者からお知らせします。</p></div>
   </div>
   <hr class="dot">
 </section>
@@ -148,6 +147,7 @@ img{display:block;width:100%;height:auto}
 .job .pill{margin-top:20px}
 .proj .fine{color:#c8c8c8;font-size:12px;margin-top:28px;line-height:1.8}
 </style>
+<i class="sp b l" aria-hidden="true" style="--x:0.5;--y:-34px;--s:78px;--t:16%;--g:0.1;--k:1;--d:-0.3s"><img src="img/tiger.svg" alt=""></i>
 <section class="pad proj">
   <svg class="heart" viewBox="108 20 58 52" aria-hidden="true"><path fill="#1e1e1e" d="M159.919 24.9711C155.411 21.2141 148.595 20.9593 144.389 22.5048C140.717 23.853 139.287 25.2588 137.732 26.5002C137.59 26.6153 137.289 26.8454 136.996 26.8454C136.703 26.8454 136.411 26.6153 136.26 26.5002C134.705 25.2588 133.266 23.853 129.603 22.5048C125.397 20.9593 118.589 21.2223 114.073 24.9711C109.683 28.6294 108.487 33.751 108.93 38.4534C109.29 42.235 110.653 45.359 112.384 48.0226C113.287 49.4201 115.47 52.018 116.775 53.3991C121.985 58.9235 126.333 62.697 130.941 66.4786C132.363 67.646 135.884 70.4657 136.084 70.5973C136.319 70.7617 136.628 70.9919 136.996 70.9919C137.364 70.9919 137.682 70.7535 137.907 70.5973C138.108 70.4575 141.629 67.6377 143.051 66.4786C147.659 62.7052 152.007 58.9235 157.217 53.3991C158.522 52.018 160.696 49.4201 161.608 48.0226C163.339 45.359 164.702 42.235 165.062 38.4534C165.505 33.751 164.309 28.6294 159.919 24.9711Z"/></svg>
   <p class="lb rv">（POSITIONS）</p>
@@ -185,14 +185,17 @@ img{display:block;width:100%;height:auto}
   </div>
   <div class="panel">
     <p class="lb rv">（ABOUT）</p>
+<i class="sp  r" aria-hidden="true" style="--x:0.97;--y:30px;--s:86px;--t:33%;--g:0.6;--k:1.15;--d:-1.7s"><img src="img/dog.webp" alt=""></i>
     <p class="big rv">HUMAN MADEが<br>大切にしている、<br>3つの価値観。</p>
     <hr class="dot">
+<i class="sp m c l" aria-hidden="true" style="--x:0.9;--y:14px;--s:88px;--t:28.5%;--g:0.95;--k:1.05;--d:-0.9s"><img src="img/raccoon.webp" alt=""></i>
     <div class="vals">
       <div class="val rv"><b>SENSIBILITY</b><span>好奇心を持ち、感性を磨き続ける</span></div>
       <div class="val rv"><b>HUMANITY</b><span>やさしいユーモアとリスペクトを持って人と向き合う</span></div>
       <div class="val rv"><b>TENACITY</b><span>最後まで諦めず、徹底してやり抜く</span></div>
     </div>
     <hr class="dot">
+<i class="sp m b l" aria-hidden="true" style="--x:0.98;--y:-108px;--s:62px;--t:41%;--g:0.3;--k:1;--d:-2.1s"><img src="img/bear.svg" alt=""></i>
     <p class="b rv">“The Future Is In The Past”をコンセプトに、NIGO®によって2010年にスタートしたライフスタイルブランド。会社のパーパスは「CULTIVATE CULTURE」。文化の芽を育て、クリエイティブ産業へと育てていくことを目指しています。</p>
     <div class="nums">
       <div class="num rv"><b>2025.11</b><span>東証グロース市場に上場</span></div>
@@ -211,7 +214,8 @@ img{display:block;width:100%;height:auto}
 .co dd small{display:block;font-weight:500;font-size:12px;color:var(--sub)}
 </style>
 <section class="pad sec co" style="padding-top:0">
-  <div class="sh rv"><p class="lb">（COMPANY）</p><img class="pet c" src="img/bear.svg" alt="" aria-hidden="true"></div>
+<i class="sp  l" aria-hidden="true" style="--x:0.84;--y:-16px;--s:82px;--t:52%;--g:0.7;--k:0.9;--d:-1.4s"><img src="img/mallard.webp" alt=""></i>
+  <div class="sh rv"><p class="lb">（COMPANY）</p></div>
   <dl style="margin:0">
     <hr class="dot">
     <div class="row rv"><dt>社名</dt><dd>HUMAN MADE株式会社</dd></div>
@@ -238,8 +242,10 @@ img{display:block;width:100%;height:auto}
 .perk b{font-weight:700;font-size:16px}
 .perk span{font-size:13px;color:var(--sub);text-align:right}
 </style>
+<i class="sp  r" aria-hidden="true" style="--x:0.12;--y:-56px;--s:96px;--t:47.5%;--g:0.1;--k:1.15;--d:-0.4s"><img src="img/bull.webp" alt=""></i>
 <section class="pad sec work">
-  <div class="sh rv"><p class="lb">（WORK STYLE）</p><img class="pet b" src="img/dog-face.webp" alt="" aria-hidden="true"></div>
+<i class="sp b r" aria-hidden="true" style="--x:0.95;--y:-20px;--s:70px;--t:61%;--g:0.75;--k:0.95;--d:-0.2s"><img src="img/dog-face.webp" alt=""></i>
+  <div class="sh rv"><p class="lb">（WORK STYLE）</p></div>
   <div class="split">
   <div class="card rv"><div class="ph"><img src="img/display.jpg" alt="キャップやスウェットが並ぶHUMAN MADE 原宿のショーケース" loading="lazy"></div></div>
   <div><div id="perks"></div><hr class="dot"></div>
@@ -255,8 +261,9 @@ img{display:block;width:100%;height:auto}
 .flow .notes{margin:32px 0 0;padding:24px 24px 24px 40px;background:#fff;border-radius:18px;font-size:13px;line-height:1.8}
 .flow .notes li+li{margin-top:6px}
 </style>
+<i class="sp  r" aria-hidden="true" style="--x:0.95;--y:-62px;--s:62px;--t:74%;--g:0.35;--k:0.75;--d:-0.7s"><img src="img/leopard.webp" alt=""></i>
 <section class="pad sec flow" id="flow" style="padding-top:24px">
-  <div class="sh rv"><p class="lb">（ENTRY FLOW）</p><img class="pet c" src="img/duck.svg" alt="" aria-hidden="true"></div>
+  <div class="sh rv"><p class="lb">（ENTRY FLOW）</p></div>
   <hr class="dot">
   <div class="row rv"><p class="n">（01）</p><div><b>フォームからエントリー</b><span>配属を希望するエリア・職種と、事前面談の希望日時を入力して送信します。入力は3分ほどです。</span></div></div>
   <hr class="dot">
@@ -284,7 +291,8 @@ img{display:block;width:100%;height:auto}
 footer{padding:48px 24px 24px;font-size:12px;color:var(--sub);line-height:1.8}
 footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bottom:8px}
 </style>
-<div class="strip" aria-hidden="true"><span class="walk"><img src="img/dog.webp" alt=""></span><span class="walk k2"><img src="img/bear-walk.webp" alt=""></span></div>
+<i class="sp c l" aria-hidden="true" style="--x:0.35;--y:-64px;--s:100px;--t:64.5%;--g:0.15;--k:1.15;--d:-1.9s"><img src="img/bear-walk.webp" alt=""></i>
+<i class="sp c l" aria-hidden="true" style="--x:0.92;--y:96px;--s:54px;--t:80%;--g:0.85;--k:1;--d:-1.2s"><img src="img/duck.svg" alt=""></i>
 <section class="card last rv">
   <div class="marks"><img class="bear" src="img/bear.svg" alt=""><img src="img/logo.svg" alt=""></div>
   <p class="lb">（ENTRY）</p>
