@@ -183,11 +183,20 @@ img{display:block;width:100%;height:auto}
 .val{padding:22px 0}
 .val b{display:block;font:800 22px/1.3 var(--font)}
 .val span{display:block;font-size:14px;color:var(--sub);margin-top:6px}
-.about p.b{font-size:14px;line-height:1.95;margin-top:28px}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-.num{background:#fff;border-radius:18px;padding:20px 16px}
-.num b{display:block;font:800 30px/1.1 var(--font);letter-spacing:-.02em}
-.num span{display:block;font-size:12px;color:var(--sub);line-height:1.65;margin-top:8px}
+.val i{display:block;font:800 14px/1 var(--font);font-style:normal;margin-bottom:10px}
+.val span{color:var(--ink);line-height:1.85}
+/* 年表：縦に伸びないよう、3件ずつ積んで横に送る */
+.hist{margin-top:32px}
+.hist .hh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hist .hh p{font:800 22px/1.3 var(--font)}
+.hist .nav{display:flex;gap:8px}
+.hist button{width:44px;height:44px;border:0;border-radius:50%;background:#000;color:#fff;font:800 18px/1 "M PLUS Rounded 1c",sans-serif;cursor:pointer}
+.hist button:disabled{opacity:.25;cursor:default}
+.hist button:focus-visible,.hist .track:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hist .track{list-style:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 12px;display:grid;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;grid-auto-columns:min(72vw,280px);gap:10px 12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:#000 transparent}
+.hist li{background:#fff;border-radius:16px;padding:14px 16px;scroll-snap-align:start}
+.hist li b{display:block;font:800 19px/1.2 var(--font);color:var(--red);margin-bottom:4px}
+.hist li span{display:block;font-size:13px;line-height:1.6}
 .fine{font-size:12px;color:var(--sub);margin-top:22px;line-height:1.8}
 </style>
 <section class="about">
@@ -202,20 +211,54 @@ img{display:block;width:100%;height:auto}
     <hr class="dot">
 <i class="sp m c l" aria-hidden="true" style="--x:0.9;--y:14px;--s:88px;--t:28.5%;--g:0.95;--k:1.05;--d:-0.9s"><img src="img/raccoon.webp" alt=""></i>
     <div class="vals">
-      <div class="val rv"><b>SENSIBILITY</b><span>好奇心を持ち、感性を磨き続ける</span></div>
-      <div class="val rv"><b>HUMANITY</b><span>やさしいユーモアとリスペクトを持って人と向き合う</span></div>
-      <div class="val rv"><b>TENACITY</b><span>最後まで諦めず、徹底してやり抜く</span></div>
+      <div class="val rv"><i>01</i><b>SENSIBILITY</b><span>好奇心をみなぎらせ、全方位にアンテナを張りながら感性を磨き、経験値を高め、みずからをアップデートし続ける。ブレない軸を持ち、振る舞いや言動が洗練されている。そんな生き方を丁寧に積み重ねて、本質を見極めるチカラを育もう。</span></div>
+      <div class="val rv"><i>02</i><b>HUMANITY</b><span>私たちが愛するのは、やさしいユーモアとリスペクトを持って相手と向き合える人。自分と異なる視点や意見を面白がれる心の余裕と、相手の想いを理解する洞察力を持ちながら、どんな壁もチーム一丸、ポジティブに乗り越えていこう。</span></div>
+<i class="sp m b l" aria-hidden="true" style="--x:0.98;--y:18px;--s:62px;--t:41%;--g:0.3;--k:1;--d:-2.1s"><img src="img/bear.svg" alt=""></i>
+      <div class="val rv"><i>03</i><b>TENACITY</b><span>道半ばで満足しては、誰かの期待を超えることなどできない。最後の最後まで決してあきらめず、もうひと手間をかけることで、あらゆるものは輝きだすことを私たちは知っている。とことん楽しみ、徹底的にやり抜く。そのマインドを世界へ示そう。</span></div>
     </div>
     <hr class="dot">
-<i class="sp m b l" aria-hidden="true" style="--x:0.98;--y:-108px;--s:62px;--t:41%;--g:0.3;--k:1;--d:-2.1s"><img src="img/bear.svg" alt=""></i>
-    <p class="b rv">“The Future Is In The Past”をコンセプトに、NIGO®によって2010年にスタートしたライフスタイルブランド。会社のパーパスは「CULTIVATE CULTURE」。文化の芽を育て、クリエイティブ産業へと育てていくことを目指しています。</p>
-    <div class="nums">
-      <div class="num rv"><b>2025.11</b><span>東証グロース市場に上場</span></div>
-      <div class="num rv"><b>100%</b><span>設立以来の定価販売率（プロパー消化率）</span></div>
-      <div class="num rv"><b>44%</b><span>売上高の年平均成長率（2023年1月期〜2025年1月期）</span></div>
-      <div class="num rv"><b>MIX</b><span>前職は商社・IT・金融などさまざま</span></div>
+<i class="sp  r" aria-hidden="true" style="--x:0.5;--y:8px;--s:88px;--t:47.5%;--g:0.1;--k:1.15;--d:-0.4s"><img src="img/bull.webp" alt=""></i>
+    <div class="hist">
+      <div class="hh rv"><p>HISTORY</p><div class="nav"><button type="button" aria-label="年表を前へ" data-d="-1" disabled>←</button><button type="button" aria-label="年表を次へ" data-d="1">→</button></div></div>
+      <ol class="track" tabindex="0" aria-label="HUMAN MADEの年表">
+        <li><b>2016.02</b><span>オツモ株式会社設立</span></li>
+        <li><b>2017.12</b><span>東京・中目黒に「HUMAN MADE OFFLINE STORE」オープン</span></li>
+        <li><b>2018.01</b><span>東京・中目黒に「CURRY UP NAKAMEGURO」オープン</span></li>
+        <li><b>2019.04</b><span>米国発のファッションブランド「CACTUS PLANT FLEA MARKET」とCreator Projectsをスタート</span></li>
+        <li><b>2019.05</b><span>京都・御幸町三条に「HUMAN MADE 1928」オープン</span></li>
+        <li><b>2019.11</b><span>東京・渋谷に「HUMAN MADE SHIBUYA PARCO」オープン</span></li>
+        <li><b>2020.07</b><span>東京・原宿に「HUMAN MADE HARAJUKU」オープン</span></li>
+        <li><b>2021.05</b><span>京都・御幸町三条に「HUMAN MADE 1928 CAFE by BLUE BOTTLE COFFEE」オープン</span></li>
+        <li><b>2021.06</b><span>株式会社CURRY UPを吸収合併</span></li>
+        <li><b>2021.07</b><span>「HUMAN MADE OFFLINE STORE」が東京・外苑前の秀和外苑レジデンスへ移転オープン</span></li>
+        <li><b>2021.07</b><span>東京・外苑前に「HUMAN MADE CAFE by BLUE BOTTLE COFFEE」オープン</span></li>
+        <li><b>2022.11</b><span>大阪・心斎橋に「HUMAN MADE SHINSAIBASHI PARCO」オープン</span></li>
+        <li><b>2023.01</b><span>グラフィック・デザイナーVERDYのプロジェクト「Wasted Youth」とCreator Projectsをスタート</span></li>
+        <li><b>2023.04</b><span>米国発の音楽レーベル「Victor Victor Worldwide」とCreator Projectsをスタート</span></li>
+        <li><b>2023.08</b><span>北海道・札幌に「HUMAN MADE SAPPORO」オープン</span></li>
+        <li><b>2023.09</b><span>中国・上海に「HUMAN MADE HUAIHAI」オープン</span></li>
+        <li><b>2023.11</b><span>東京・南青山にコンセプトショップ「OTSUMO PLAZA」オープン</span></li>
+        <li><b>2024.04</b><span>福岡・博多に「HUMAN MADE FUKUOKA」オープン</span></li>
+        <li><b>2024.05</b><span>オツモ株式会社がHUMAN MADE株式会社に社名変更</span></li>
+        <li><b>2024.09</b><span>韓国・ソウルに「HUMAN MADE OFFLINE STORE SEOUL」オープン</span></li>
+        <li><b>2024.09</b><span>香港・レパルスベイに「CURRY UP REPULSE BAY」オープン</span></li>
+        <li><b>2024.10</b><span>香港・レパルスベイに「HUMAN MADE REPULSE BAY」オープン</span></li>
+        <li><b>2025.05</b><span>アーティストKid Cudiのプロジェクト「WZRD」とCreator Projectsをスタート</span></li>
+        <li><b>2025.09</b><span>東京・渋谷に「HUMAN MADE SHIBUYA PARCO PART1」リニューアルオープン</span></li>
+        <li><b>2025.09</b><span>東京・渋谷に「HUMAN MADE SHIBUYA PARCO PART2」リニューアルオープン</span></li>
+        <li><b>2025.10</b><span>東京・渋谷に「CURRY UP SHIBUYA PARCO」オープン</span></li>
+        <li><b>2025.11</b><span>韓国・ソウルに「HUMAN MADE APGUJEONG」オープン</span></li>
+        <li><b>2025.11</b><span>HUMAN MADE株式会社が東京証券取引所グロース市場へ上場</span></li>
+        <li><b>2026.02</b><span>兵庫・神戸に「HUMAN MADE KOBE」オープン</span></li>
+        <li><b>2026.03</b><span>タイ・バンコクに「HUMAN MADE BANGKOK」オープン</span></li>
+        <li><b>2026.03</b><span>タイ・バンコクに「CURRY UP BANGKOK」オープン</span></li>
+        <li><b>2026.04</b><span>東京・渋谷に「Buffer Store」オープン</span></li>
+        <li><b>2026.04</b><span>東京・原宿に「Buffer_DELTA」オープン</span></li>
+        <li><b>2026.06</b><span>韓国・ソウルに「HUMAN MADE JAMSIL」オープン</span></li>
+        <li><b>2026.07</b><span>大阪・心斎橋に「HUMAN MADE SHINSAIBASHI PARCO」リニューアルオープン</span></li>
+        <li><b>2026.09</b><span>東京・原宿に「HUMAN MADE TOKYO」オープン</span></li>
+      </ol>
     </div>
-    <p class="fine">出典：HUMAN MADE株式会社 会社概要資料</p>
   </div>
 </section>
 
@@ -226,7 +269,7 @@ img{display:block;width:100%;height:auto}
 .co dd small{display:block;font-weight:500;font-size:12px;color:var(--sub)}
 </style>
 <section class="pad sec co" style="padding-top:0">
-<i class="sp  l" aria-hidden="true" style="--x:0.84;--y:-16px;--s:82px;--t:52%;--g:0.7;--k:0.9;--d:-1.4s"><img src="img/mallard.webp" alt=""></i>
+<i class="sp  l" aria-hidden="true" style="--x:0.84;--y:-16px;--s:82px;--t:60%;--g:0.7;--k:0.9;--d:-1.4s"><img src="img/mallard.webp" alt=""></i>
   <div class="sh rv"><p class="lb">（COMPANY）</p></div>
   <dl style="margin:0">
     <hr class="dot">
@@ -247,50 +290,23 @@ img{display:block;width:100%;height:auto}
 </section>
 
 <style>
-.work{padding-top:0}
-.work .card{padding:14px;margin-bottom:12px}
-.work .card .ph img{aspect-ratio:4/3;object-fit:cover}
-.perk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:22px 0}
-.perk b{font-weight:700;font-size:16px}
-.perk span{font-size:13px;color:var(--sub);text-align:right}
-</style>
-<i class="sp  r" aria-hidden="true" style="--x:0.12;--y:-56px;--s:96px;--t:47.5%;--g:0.1;--k:1.15;--d:-0.4s"><img src="img/bull.webp" alt=""></i>
-<section class="pad sec work">
-<i class="sp b r" aria-hidden="true" style="--x:0.95;--y:-20px;--s:70px;--t:61%;--g:0.75;--k:0.95;--d:-0.2s"><img src="img/dog-face.webp" alt=""></i>
-  <div class="sh rv"><p class="lb">（WORK STYLE）</p></div>
-  <div class="split">
-  <div class="card rv"><div class="ph"><img src="img/display.jpg" alt="キャップやスウェットが並ぶHUMAN MADE 原宿のショーケース" loading="lazy"></div></div>
-  <div><div id="perks"></div><hr class="dot"></div>
-  </div>
-  <p class="fine">出典：HUMAN MADE株式会社 会社概要資料。最新の条件は各求人ページでご確認ください。</p>
-</section>
-
-<style>
 .flow .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:24px 0}
 .flow .n{font:800 15px/1.6 var(--font)}
-.flow b{display:block;font-weight:700;font-size:16px;margin-bottom:4px}
-.flow span{font-size:14px;color:var(--sub)}
-.flow .notes{margin:32px 0 0;padding:24px 24px 24px 40px;background:#fff;border-radius:18px;font-size:13px;line-height:1.8}
-.flow .notes li+li{margin-top:6px}
+.flow b{display:block;font-weight:700;font-size:16px;line-height:1.7}
 </style>
-<i class="sp  r" aria-hidden="true" style="--x:0.95;--y:-62px;--s:62px;--t:74%;--g:0.35;--k:0.75;--d:-0.7s"><img src="img/leopard.webp" alt=""></i>
+<i class="sp  r" aria-hidden="true" style="--x:0.95;--y:-62px;--s:62px;--t:88%;--g:0.35;--k:0.75;--d:-0.7s"><img src="img/leopard.webp" alt=""></i>
 <section class="pad sec flow" id="flow" style="padding-top:24px">
+<i class="sp b r" aria-hidden="true" style="--x:0.06;--y:-76px;--s:64px;--t:69%;--g:0.75;--k:0.95;--d:-0.2s"><img src="img/dog-face.webp" alt=""></i>
   <div class="sh rv"><p class="lb">（ENTRY FLOW）</p></div>
   <hr class="dot">
-  <div class="row rv"><p class="n">（01）</p><div><b>フォームからエントリー</b><span>配属を希望するエリア・職種と、事前面談の希望日時を入力して送信します。入力は3分ほどです。</span></div></div>
+  <div class="row rv"><p class="n">（01）</p><div><b>「エントリーする」から情報をご入力ください。</b></div></div>
   <hr class="dot">
-  <div class="row rv"><p class="n">（02）</p><div><b>担当者からご連絡</b><span>2営業日以内にご連絡し、事前面談の日時をお知らせします。</span></div></div>
+  <div class="row rv"><p class="n">（02）</p><div><b>スタッフブリッジの担当者からご連絡します。</b></div></div>
   <hr class="dot">
-  <div class="row rv"><p class="n">（03）</p><div><b>事前面談・面接時間の決定</b><span>選考会の前に、全員に担当者との事前面談（オンライン、または来社〈東京のみ〉）を行います。面接の時間もこのときにお知らせします。</span></div></div>
+  <div class="row rv"><p class="n">（03）</p><div><b>スタッフブリッジの担当者と事前面談と書類選考に入ります。</b></div></div>
   <hr class="dot">
-  <div class="row rv"><p class="n">（04）</p><div><b>選考会に参加</b><span>11:00の企業説明会から参加し、午後に個人面接を受けます。</span></div></div>
+  <div class="row rv"><p class="n">（04）</p><div><b>書類選考が通過した方のみ、選考会にご参加いただけます。</b></div></div>
   <hr class="dot">
-  <ul class="notes rv">
-    <li>開催エリアへの配属を希望する方のみエントリーいただけます。</li>
-    <li>企業説明会（11:00〜12:00）からの参加が必須です。</li>
-    <li>選考会の前に、全員に担当者との事前面談を行います。</li>
-    <li>面接の時間はお選びいただけません。担当者から個別にご連絡します。</li>
-  </ul>
 </section>
 
 <style>
@@ -300,17 +316,28 @@ img{display:block;width:100%;height:auto}
 .last .marks img.bear{width:72px}
 .last .big{margin:14px 0 6px}
 .last p.s{font-size:13px;color:var(--sub);margin-bottom:26px}
+.goform{display:flex;flex-wrap:wrap;align-items:center;gap:20px 18px}
+.jl{display:flex;align-items:flex-start;text-decoration:none}
+.jl .fk{width:68px;transform-origin:95% 90%}
+.jl .dk{width:104px;margin:4px -6px 0;transform-origin:50% 88%}
+/* 動き：一番下まで来たとき・クリックしたとき・カーソルを乗せたとき */
+.jl.go .dk{animation:jump .9s cubic-bezier(.3,.7,.3,1)}
+.jl.go .fk{animation:pop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes jump{0%,100%{transform:none}15%{transform:scale(1.12,.84)}40%{transform:translateY(-22px) rotate(-10deg) scale(.98,1.06)}62%{transform:scale(1.1,.88) rotate(4deg)}80%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes pop{0%{transform:scale(1)}18%{transform:scale(0)}55%{transform:scale(1.22) rotate(-6deg)}100%{transform:none}}
 footer{padding:48px 24px 24px;font-size:12px;color:var(--sub);line-height:1.8}
 footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bottom:8px}
 </style>
-<i class="sp c l" aria-hidden="true" style="--x:0.35;--y:-64px;--s:100px;--t:64.5%;--g:0.15;--k:1.15;--d:-1.9s"><img src="img/bear-walk.webp" alt=""></i>
-<i class="sp c l" aria-hidden="true" style="--x:0.92;--y:96px;--s:54px;--t:80%;--g:0.85;--k:1;--d:-1.2s"><img src="img/duck.svg" alt=""></i>
+<i class="sp c l" aria-hidden="true" style="--x:0.35;--y:-64px;--s:100px;--t:79%;--g:0.15;--k:1.15;--d:-1.9s"><img src="img/bear-walk.webp" alt=""></i>
 <section class="card last rv">
   <div class="marks"><img class="bear" src="img/bear.svg" alt=""><img src="img/logo.svg" alt=""></div>
   <p class="lb">（ENTRY）</p>
   <p class="big" id="ctaTitle">エントリー受付中</p>
   <p class="s" id="ctaText">締切：東京 1月29日（金）／ 関西 2月25日（木）</p>
-  <a class="pill js-entry" href="#flow">エントリーフォームへ</a>
+  <div class="goform">
+    <a class="pill js-entry" href="#flow">エントリーフォームへ</a>
+    <a class="jl" id="jl" aria-hidden="true" tabindex="-1"><img class="fk" src="img/joblist.svg" alt=""><img class="dk" src="img/duck.svg" alt=""></a>
+  </div>
 </section>
 <footer><b>STAFF BRIDGE</b>運営：スタッフブリッジ（人材紹介）。本ページは選考会のご案内のため、URLをお知らせした方にのみ公開しています。</footer>
 
@@ -323,7 +350,6 @@ footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bot
 <style>
 /* 画面が広いとき（タブレット・パソコン） */
 .sched .tm{font-size:34px}
-.num b{font-size:38px}
 .val b{font-size:28px}
 .flow .n{font-size:20px}
 @media (min-width:760px){
@@ -339,15 +365,14 @@ footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bot
   .about .panel{margin-top:0;border-radius:0;padding:56px 0 72px}
   .about .big br:not(:last-of-type){display:none}
   .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .nums{grid-template-columns:repeat(4,1fr)}
   .co dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
   .co dl hr{display:none}
   .co .row{border-top:2px dotted #9a9a9a}
-  .work .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-  .work .split .card{margin:0}
-  .flow .notes{font-size:15px}
   .last{display:grid;justify-items:center;text-align:center;padding:56px 40px}
+  .hist .track{margin-inline:0;padding-inline:0;scroll-padding-inline:0;border-radius:16px}
   .last .lb{margin-left:0}
+  .goform{justify-content:center}
+  .jl .fk{width:80px}.jl .dk{width:124px}
   footer{padding-inline:var(--pad)}
 }
 </style>
@@ -359,15 +384,6 @@ footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bot
 {
 // フォームができたら、この下の '' の中にGoogleフォームのURLを入れます
 const FORM_URL = 'entry.html';
-
-const perks = [
-  ['完全週休二日制', 'シフト勤務（9時〜21時）'],
-  ['年次有給休暇', '入社時に10日付与'],
-  ['CULTIVATE FIVE', '年5日のリフレッシュ休暇'],
-  ['インプット支援手当', '月3,000円まで'],
-  ['評価と賞与', '成果と行動の2軸／年2回'],
-];
-document.getElementById('perks').innerHTML = perks.map(([t, d]) => `<hr class="dot"><div class="perk rv"><b>${t}</b><span>${d}</span></div>`).join('');
 
 // 締切は各日の23:59（日本時間）まで
 const deadline = { tokyo: Date.UTC(2027, 0, 29, 15), kansai: Date.UTC(2027, 1, 25, 15) };
@@ -387,6 +403,30 @@ for (const a of document.querySelectorAll('.js-entry')) {
   if (!FORM_URL) { a.textContent = 'エントリー受付準備中'; a.classList.add('off'); a.removeAttribute('href'); continue; }
   a.href = FORM_URL;
 }
+
+// 年表の矢印ボタン
+const track = document.querySelector('.hist .track'), navs = document.querySelectorAll('.hist button');
+const setNav = () => { navs[0].disabled = track.scrollLeft < 8; navs[1].disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
+for (const b of navs) b.onclick = () => track.scrollBy({ left: b.dataset.d * Math.max(track.clientWidth * .8, 290), behavior: 'smooth' });
+track.addEventListener('scroll', setNav, { passive: true }); addEventListener('resize', setNav); setNav();
+
+// カモのアイコン：一番下まで来たとき・クリックしたとき・カーソルを乗せたときに動く
+const jl = document.getElementById('jl'), cta = document.querySelector('.last .js-entry');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const play = () => { if (jl.classList.contains('go')) return; jl.classList.add('go'); setTimeout(() => jl.classList.remove('go'), 950); };
+if (cta.hasAttribute('href')) jl.href = cta.href;
+for (const a of [cta, jl]) {
+  a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
+  a.addEventListener('click', e => {
+    if (!a.href || calm || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); jl.classList.remove('go'); void jl.offsetWidth; play();
+    setTimeout(() => { location.href = a.href; }, 600);
+  });
+}
+let atEnd = false;
+const endCheck = () => { const now = innerHeight + scrollY >= document.documentElement.scrollHeight - 40; if (now && !atEnd) play(); atEnd = now; };
+addEventListener('scroll', endCheck, { passive: true });
+new IntersectionObserver(es => { if (es[0].isIntersecting) setTimeout(play, 350); }, { threshold: .9 }).observe(jl);
 
 // スクロールで表示
 document.documentElement.classList.add('js');
