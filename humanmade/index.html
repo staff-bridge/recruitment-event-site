@@ -321,12 +321,13 @@ img{display:block;width:100%;height:auto}
 .goform{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:4px;margin:0 -24px}
 .goform .pill{grid-column:2;margin-bottom:8px}
 .jl{grid-column:1;min-width:0;justify-self:end;display:grid;justify-items:center;text-decoration:none}
-.jl .fk{width:min(100%,66px);margin-bottom:-2px;transform-origin:95% 90%}
-.jl .dk{width:min(100%,78px);transform-origin:50% 88%}
-/* 動き：一番下まで来たとき・クリックしたとき・カーソルを乗せたとき */
+.jl .fk{position:relative;z-index:1;width:min(100%,66px);margin-bottom:-2px;transform-origin:95% 90%}
+.jl .dk{position:relative;left:7px;width:min(100%,78px);transform-origin:50% 88%}
+/* 動き：go＝1回（一番下まで来たとき・クリックしたとき）、on＝くり返し（カーソルを乗せている間・指で押している間） */
 .jl.go .dk{animation:jump .9s cubic-bezier(.3,.7,.3,1)}
-.jl.go .fk{animation:pop .9s cubic-bezier(.3,1.5,.5,1)}
-@keyframes jump{0%,100%{transform:none}15%{transform:scale(1.12,.84)}40%{transform:translateY(-22px) rotate(-10deg) scale(.98,1.06)}62%{transform:scale(1.1,.88) rotate(4deg)}80%{transform:translateY(-6px) rotate(6deg)}}
+.jl.go .fk,.jl.on .fk{animation:pop .9s cubic-bezier(.3,1.5,.5,1)}
+.jl.on .dk{animation:jump .9s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes jump{0%,100%{transform:none}15%{transform:scale(1.12,.84)}40%{transform:translateY(var(--up,-7px)) rotate(-10deg) scale(.98,1.06)}62%{transform:scale(1.1,.88) rotate(4deg)}80%{transform:translateY(calc(var(--up,-7px)*.28)) rotate(6deg)}}
 @keyframes pop{0%{transform:scale(1)}18%{transform:scale(0)}55%{transform:scale(1.22) rotate(-6deg)}100%{transform:none}}
 footer{padding:48px 24px 24px;font-size:12px;color:var(--sub);line-height:1.8}
 footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bottom:8px}
@@ -377,10 +378,10 @@ footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bot
   .last .lb{margin-left:0}
   .last .marks img{width:128px}
   .last p.s span,.last p.s i{display:inline}
-  .goform{margin:0;column-gap:14px;align-items:center}
+  .goform{margin:0;column-gap:0;align-items:center}
   .goform .pill{margin:0}
-  .jl{display:flex;align-items:flex-start}
-  .jl .fk{width:80px;margin:0}.jl .dk{width:124px;margin:4px 0 0 -6px}
+  .jl{--up:-22px;display:flex;align-items:flex-start}
+  .jl .fk{width:80px;margin:0}.jl .dk{width:124px;margin:4px -5px 0 -6px;left:0}
   footer{padding-inline:var(--pad)}
 }
 </style>
@@ -421,16 +422,20 @@ const setNav = () => { navs[0].disabled = track.scrollLeft < 8; navs[1].disabled
 for (const b of navs) b.onclick = () => track.scrollBy({ left: b.dataset.d * Math.max(track.clientWidth * .8, 290), behavior: 'smooth' });
 track.addEventListener('scroll', setNav, { passive: true }); addEventListener('resize', setNav); setNav();
 
-// カモのアイコン：一番下まで来たとき・クリックしたとき・カーソルを乗せたときに動く
+// カモのアイコン：一番下まで来たとき・クリックしたときは1回、ボタンにカーソルを乗せている間はくり返し動く
 const jl = document.getElementById('jl'), cta = document.querySelector('.last .js-entry');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const play = () => { if (jl.classList.contains('go')) return; jl.classList.add('go'); setTimeout(() => jl.classList.remove('go'), 950); };
 if (cta.hasAttribute('href')) jl.href = cta.href;
+let held = false;
+// カーソルが離れたら、途中で止めずに跳び終わってから止まる
+jl.querySelector('.dk').addEventListener('animationiteration', () => { if (!held) jl.classList.remove('on'); });
 for (const a of [cta, jl]) {
-  a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
+  for (const t of ['pointerenter', 'pointerdown', 'focus']) a.addEventListener(t, () => { held = true; jl.classList.add('on'); });
+  for (const t of ['pointerleave', 'pointercancel', 'blur']) a.addEventListener(t, () => { held = false; });
   a.addEventListener('click', e => {
     if (!a.href || calm || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); jl.classList.remove('go'); void jl.offsetWidth; play();
+    e.preventDefault(); held = false; jl.classList.remove('go', 'on'); void jl.offsetWidth; play();
     setTimeout(() => { location.href = a.href; }, 600);
   });
 }
