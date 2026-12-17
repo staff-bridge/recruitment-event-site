@@ -310,16 +310,19 @@ img{display:block;width:100%;height:auto}
 </section>
 
 <style>
-.last{margin:0 var(--pad);padding:44px 28px;text-align:left}
-.last .marks{display:flex;align-items:center;gap:18px;margin-bottom:26px}
-.last .marks img{width:96px}
-.last .marks img.bear{width:72px}
+.last{margin:0 var(--pad);padding:44px 28px;text-align:center}
+.last .marks{margin-bottom:22px}
+.last .marks img{display:block;width:112px;margin:0 auto}
 .last .big{margin:14px 0 6px}
 .last p.s{font-size:13px;color:var(--sub);margin-bottom:26px}
-.goform{display:flex;flex-wrap:wrap;align-items:center;gap:20px 18px}
-.jl{display:flex;align-items:flex-start;text-decoration:none}
-.jl .fk{width:68px;transform-origin:95% 90%}
-.jl .dk{width:104px;margin:4px -6px 0;transform-origin:50% 88%}
+.last p.s span{display:block}
+.last p.s i{display:none;font-style:normal}
+/* ボタンを真ん中に置き、その左にカモと吹き出し */
+.goform{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:4px;margin:0 -24px}
+.goform .pill{grid-column:2;margin-bottom:8px}
+.jl{grid-column:1;min-width:0;justify-self:end;display:grid;justify-items:center;text-decoration:none}
+.jl .fk{width:min(100%,66px);margin-bottom:-2px;transform-origin:95% 90%}
+.jl .dk{width:min(100%,78px);transform-origin:50% 88%}
 /* 動き：一番下まで来たとき・クリックしたとき・カーソルを乗せたとき */
 .jl.go .dk{animation:jump .9s cubic-bezier(.3,.7,.3,1)}
 .jl.go .fk{animation:pop .9s cubic-bezier(.3,1.5,.5,1)}
@@ -330,12 +333,12 @@ footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bot
 </style>
 <i class="sp c l" aria-hidden="true" style="--x:0.35;--y:-64px;--s:100px;--t:79%;--g:0.15;--k:1.15;--d:-1.9s"><img src="img/bear-walk.webp" alt=""></i>
 <section class="card last rv">
-  <div class="marks"><img class="bear" src="img/bear.svg" alt=""><img src="img/logo.svg" alt=""></div>
+  <div class="marks"><img src="img/logo.svg" alt=""></div>
   <p class="big" id="ctaTitle">受付中</p>
-  <p class="s" id="ctaText">締切：東京 1月29日（金）／ 関西 2月25日（木）</p>
+  <p class="s" id="ctaText"><span>締切：東京 1月29日（金）</span><span><i>／ </i>関西 2月25日（木）</span></p>
   <div class="goform">
-    <a class="pill js-entry" href="#flow">エントリーする</a>
     <a class="jl" id="jl" aria-hidden="true" tabindex="-1"><img class="fk" src="img/join-balloon.svg" alt=""><img class="dk" src="img/duck.svg" alt=""></a>
+    <a class="pill js-entry" href="#flow">エントリーする</a>
   </div>
 </section>
 <footer><b>STAFF BRIDGE</b>運営：スタッフブリッジ（人材紹介）。本ページは選考会のご案内のため、URLをお知らせした方にのみ公開しています。</footer>
@@ -369,11 +372,15 @@ footer b{display:block;font:800 18px/1.2 var(--font);color:var(--ink);margin-bot
   .co dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
   .co dl hr{display:none}
   .co .row{border-top:2px dotted #9a9a9a}
-  .last{display:grid;justify-items:center;text-align:center;padding:56px 40px}
+  .last{padding:56px 40px}
   .hist .track{margin-inline:0;padding-inline:0;scroll-padding-inline:0;border-radius:16px}
   .last .lb{margin-left:0}
-  .goform{justify-content:center}
-  .jl .fk{width:80px}.jl .dk{width:124px}
+  .last .marks img{width:128px}
+  .last p.s span,.last p.s i{display:inline}
+  .goform{margin:0;column-gap:14px;align-items:center}
+  .goform .pill{margin:0}
+  .jl{display:flex;align-items:flex-start}
+  .jl .fk{width:80px;margin:0}.jl .dk{width:124px;margin:4px 0 0 -6px}
   footer{padding-inline:var(--pad)}
 }
 </style>
